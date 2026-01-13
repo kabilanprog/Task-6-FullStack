@@ -1,0 +1,12 @@
+require("dotenv").config();
+const express=require("express");
+const cors=require("cors");
+require("./db");
+const authRoutes=require("./routes/auth");
+const formRoutes=require("./routes/form");
+const app=express();
+app.use(cors());
+app.use(express.json());
+app.use("/api/auth",authRoutes);
+app.use("/api/form",formRoutes);
+app.listen(5000,()=>console.log("Server running"));
